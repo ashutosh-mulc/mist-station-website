@@ -66,25 +66,6 @@
 
   if (!form || !submitBtn || !statusEl) return;
 
-  // Turnstile bot check. The site key is public and comes from the Worker config.
-  let widgetId;
-
-  async function renderTurnstile() {
-    try {
-      const { turnstileSiteKey } = await (await fetch("/api/config")).json();
-      if (!turnstileSiteKey || !window.turnstile) return;
-      widgetId = window.turnstile.render("#turnstile", {
-        sitekey: turnstileSiteKey,
-        action: "enquiry",
-        theme: "dark",
-      });
-    } catch {
-      // The submit handler reports that verification is unavailable
-    }
-  }
-
-  renderTurnstile();
-
   function showStatus(message, kind) {
     statusEl.textContent = message;
     statusEl.className = `form-status is-${kind}`;
@@ -109,16 +90,6 @@
 
     if (!payload.name || !payload.email) {
       showStatus("Please enter your name and work email.", "error");
-      return;
-    }
-
-    if (widgetId === undefined) {
-      showStatus("Verification could not load. Please refresh the page and try again.", "error");
-      return;
-    }
-    payload.turnstileToken = window.turnstile.getResponse(widgetId) || "";
-    if (!payload.turnstileToken) {
-      showStatus("Please complete the verification check, then send again.", "error");
       return;
     }
 
@@ -152,8 +123,6 @@
     } catch {
       showStatus("Network error while sending your enquiry. Please try again.", "error");
     } finally {
-      // Tokens are single-use, so get a fresh one for any retry
-      window.turnstile.reset(widgetId);
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
     }
