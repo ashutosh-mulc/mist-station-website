@@ -5,6 +5,11 @@ export interface Env {
   RESEND_API_KEY?: string;
   NOTIFY_EMAIL?: string;
   FROM_EMAIL?: string;
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET?: string;
+  TURNSTILE_HOSTNAMES?: string;
+  ENQUIRY_LIMITER: RateLimit;
+  EVENT_LIMITER: RateLimit;
 }
 
 const ALLOWED_ENQUIRY_TYPES = new Set([
@@ -23,6 +28,8 @@ const ALLOWED_EVENT_TYPES = new Set([
 ]);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 32 * 1024;
+const TURNSTILE_ACTION = "enquiry";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -40,18 +47,6 @@ function json(data: unknown, status = 200): Response {
 function cleanText(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLen);
-}
-
-async function parseJsonObject(request: Request): Promise<Record<string, unknown> | null> {
-  try {
-    const parsed: unknown = await request.json();
-    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return null;
-    }
-    return parsed as Record<string, unknown>;
-  } catch {
-    return null;
-  }
 }
 
 const encoder = new TextEncoder();
@@ -72,6 +67,107 @@ async function isAuthorizedAdmin(request: Request, env: Env): Promise<boolean> {
   return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
 }
 
+// Cheap checks that run before a public POST route does any work.
+async function guardPost(request: Request, limiter: RateLimit): Promise<Response | null> {
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) {
+    return json({ error: "Cross-origin requests are not allowed." }, 403);
+  }
+
+  const key = request.headers.get("CF-Connecting-IP") || "unknown";
+  const { success } = await limiter.limit({ key });
+  if (!success) {
+    return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
+  }
+  return null;
+}
+
+// Reads a JSON object, stopping as soon as the body exceeds the size cap.
+async function readJsonBody(request: Request): Promise<Record<string, unknown> | Response> {
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  let size = 0;
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return json({ error: "Request body is too large." }, 413);
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  text += decoder.decode();
+
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    // fall through to the error below
+  }
+  return json({ error: "Invalid JSON body." }, 400);
+}
+
+// Returns null when the visitor passed Turnstile. Fails closed otherwise.
+async function verifyTurnstile(
+  token: unknown,
+  request: Request,
+  env: Env,
+): Promise<Response | null> {
+  const hostnames = new Set(
+    (env.TURNSTILE_HOSTNAMES ?? "")
+      .split(",")
+      .map((hostname) => hostname.trim())
+      .filter(Boolean),
+  );
+  if (!env.TURNSTILE_SECRET || hostnames.size === 0) {
+    console.log(JSON.stringify({ level: "error", msg: "turnstile_not_configured" }));
+    return json({ error: "The enquiry form is temporarily unavailable." }, 503);
+  }
+
+  const rejected = json({ error: "Verification failed. Please try again." }, 403);
+  if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
+    return rejected;
+  }
+
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET,
+        response: token,
+        remoteip: request.headers.get("CF-Connecting-IP") ?? "",
+      }),
+    });
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    const result = (await res.json()) as {
+      success?: boolean;
+      action?: string;
+      hostname?: string;
+      metadata?: { result_with_testing_key?: boolean };
+    };
+    // Cloudflare's test keys (local development only) return no action.
+    const actionOk =
+      result.action === TURNSTILE_ACTION || result.metadata?.result_with_testing_key === true;
+    if (result.success === true && actionOk && hostnames.has(result.hostname ?? "")) {
+      return null;
+    }
+  } catch (err) {
+    console.log(
+      JSON.stringify({
+        level: "error",
+        msg: "turnstile_verify_error",
+        error: err instanceof Error ? err.message : String(err),
+      }),
+    );
+  }
+  return rejected;
+}
+
 async function sendNotificationEmail(
   env: Env,
   lead: {
@@ -86,7 +182,12 @@ async function sendNotificationEmail(
     source: string;
   },
 ): Promise<void> {
-  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) return;
+  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) {
+    console.log(
+      JSON.stringify({ level: "warn", msg: "enquiry_notification_not_configured", id: lead.id }),
+    );
+    return;
+  }
 
   const from = env.FROM_EMAIL || "Mist Station <onboarding@resend.dev>";
   const text = [
@@ -106,6 +207,7 @@ async function sendNotificationEmail(
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(10_000),
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
@@ -114,7 +216,7 @@ async function sendNotificationEmail(
       from,
       to: [env.NOTIFY_EMAIL],
       reply_to: lead.email,
-      subject: `Mist Station enquiry: ${lead.enquiryType} — ${lead.name}`,
+      subject: `Mist Station enquiry: ${lead.enquiryType} — ${lead.name.replace(/\s+/g, " ")}`,
       text,
     }),
   });
@@ -135,10 +237,10 @@ async function handleCreateEnquiry(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<Response> {
-  const body = await parseJsonObject(request);
-  if (!body) {
-    return json({ error: "Invalid JSON body." }, 400);
-  }
+  const blocked = await guardPost(request, env.ENQUIRY_LIMITER);
+  if (blocked) return blocked;
+  const body = await readJsonBody(request);
+  if (body instanceof Response) return body;
 
   const name = cleanText(body.name, 120);
   const company = cleanText(body.company, 160);
@@ -156,6 +258,9 @@ async function handleCreateEnquiry(
   if (!email || !EMAIL_RE.test(email)) {
     return json({ error: "Please provide a valid work email address." }, 400);
   }
+
+  const unverified = await verifyTurnstile(body.turnstileToken, request, env);
+  if (unverified) return unverified;
 
   const country = cleanText(request.headers.get("CF-IPCountry"), 16);
   const userAgent = cleanText(request.headers.get("User-Agent"), 300);
@@ -219,10 +324,10 @@ async function handleCreateEnquiry(
 }
 
 async function handleCreateEvent(request: Request, env: Env): Promise<Response> {
-  const body = await parseJsonObject(request);
-  if (!body) {
-    return json({ error: "Invalid JSON body." }, 400);
-  }
+  const blocked = await guardPost(request, env.EVENT_LIMITER);
+  if (blocked) return blocked;
+  const body = await readJsonBody(request);
+  if (body instanceof Response) return body;
 
   const eventType = cleanText(body.event_type, 40);
   if (!ALLOWED_EVENT_TYPES.has(eventType)) {
@@ -287,6 +392,10 @@ export default {
       if (url.pathname === "/api/health" && request.method === "GET") {
         const check = await env.DB.prepare("SELECT 1 AS ok").first<{ ok: number }>();
         return json({ ok: check?.ok === 1, service: "mist-station-website" });
+      }
+
+      if (url.pathname === "/api/config" && request.method === "GET") {
+        return json({ turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? "" });
       }
 
       if (url.pathname === "/api/enquiries" && request.method === "POST") {
