@@ -19,7 +19,7 @@
   ],
   "vars": {
     // Public site key of the Turnstile widget. The secret is set with `wrangler secret put`.
-    "TURNSTILE_SITE_KEY": "",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHHShZEbSmXHdJQc",
     "TURNSTILE_HOSTNAMES": "mist-station-website.mist-station.workers.dev"
   },
   // Per visitor IP, counted separately in each Cloudflare location (approximate)
