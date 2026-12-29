@@ -29,6 +29,15 @@ describe("Turnstile (fails closed)", () => {
     expect(outbound).not.toHaveBeenCalled();
   });
 
+  it.each(["invalid-input-secret", "missing-input-secret"])(
+    "reports %s as our fault, not the visitor's",
+    async (code) => {
+      stubOutbound({ siteverify: { success: false, "error-codes": [code] }, siteverifyStatus: 400 });
+      expect((await post("/api/enquiries", validEnquiry())).status).toBe(503);
+      expect(await count("enquiries")).toBe(0);
+    },
+  );
+
   it.each([{ TURNSTILE_SECRET: undefined }, { TURNSTILE_HOSTNAMES: " , " }])(
     "closes the form when not configured %#",
     async (env) => {

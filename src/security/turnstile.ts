@@ -2,6 +2,8 @@ import { errorMessage, log } from "../log";
 
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 export const TURNSTILE_ACTION = "enquiry";
+/** Siteverify codes that mean our setup is wrong, not that the visitor failed. */
+const SECRET_ERRORS = ["missing-input-secret", "invalid-input-secret"];
 
 export type BotCheck = "passed" | "rejected" | "unavailable";
 
@@ -13,6 +15,7 @@ interface SiteverifyResponse {
   success?: boolean;
   action?: string;
   hostname?: string;
+  "error-codes"?: string[];
   metadata?: { result_with_testing_key?: boolean };
 }
 
@@ -47,8 +50,14 @@ export class TurnstileVerifier implements BotVerifier {
         signal: AbortSignal.timeout(10_000),
         body: new URLSearchParams({ secret: this.secret, response: token, remoteip: remoteIp }),
       });
-      if (!res.ok) throw new Error(`siteverify ${res.status}`);
-      return this.accepts((await res.json()) as SiteverifyResponse) ? "passed" : "rejected";
+      // Siteverify answers a bad secret with HTTP 400, so read the body before the status
+      const result = (await res.json().catch(() => null)) as SiteverifyResponse | null;
+      if (result?.["error-codes"]?.some((code) => SECRET_ERRORS.includes(code))) {
+        log("error", "turnstile_bad_secret");
+        return "unavailable";
+      }
+      if (!res.ok || !result) throw new Error(`siteverify ${res.status}`);
+      return this.accepts(result) ? "passed" : "rejected";
     } catch (err) {
       log("error", "turnstile_verify_error", { error: errorMessage(err) });
       return "rejected";
