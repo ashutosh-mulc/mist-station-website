@@ -6,14 +6,22 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
     "types": "wrangler types",
     "db:migrate:local": "wrangler d1 migrations apply mist-station-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply mist-station-db --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply mist-station-db --remote",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test",
+    "predeploy": "npm run check && node scripts/predeploy.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@cloudflare/workers-types": "^4.20260401.0",
+    "jsdom": "^31.3.0",
     "typescript": "^5.8.2",
+    "vitest": "^4.1.12",
     "wrangler": "^4.0.0"
   }
 }
