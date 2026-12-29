@@ -40,6 +40,7 @@ git switch main && git merge --ff-only dev
 npm run db:migrate:remote              # only when there is a new migration
 npm run deploy                         # checks and release rules run first
 npm run smoke -- https://mist-station-website.mist-station.workers.dev
+git push origin main                   # once the live site checks out
 git switch dev
 ```
 
