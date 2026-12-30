@@ -1,5 +1,6 @@
 import { createTracker, machineIdFrom } from "./analytics.js";
 import { initEnquiryForm } from "./enquiry-form.js";
+import { initMachine } from "./machine.js";
 import { createTurnstileWidget } from "./turnstile.js";
 
 const yearEl = document.getElementById("year");
@@ -12,6 +13,9 @@ tracker.trackEntry();
 for (const el of document.querySelectorAll("[data-track]")) {
   el.addEventListener("click", () => tracker.track("cta_click", el.dataset.track));
 }
+
+const machine = document.getElementById("machine");
+if (machine) initMachine({ root: machine, tracker });
 
 const form = document.getElementById("enquiry");
 const submitButton = document.getElementById("submit-btn");

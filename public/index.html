@@ -11,11 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/machine.css">
 </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#home">
-      <span class="monogram" aria-hidden="true">M</span>
+      <img class="brandmark" src="/images/logo-mark.webp" width="180" height="168" alt="">
       <span>MIST STATION</span>
     </a>
     <nav class="navlinks" aria-label="Primary">
@@ -39,19 +40,250 @@
           <a class="textlink" href="#concept" data-track="hero_concept_cta">Discover the concept ↓</a>
         </div>
       </div>
-      <div class="visual">
-        <img
-          src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85"
-          alt="Premium fragrance bottles arranged in a luxury setting"
-          loading="eager"
-        >
-        <div class="visual-label">A little luxury, wherever life takes you.</div>
-      </div>
+      <figure class="machine" id="machine">
+        <div class="machine-stage">
+          <!-- Traced from the product picture: units are that picture's pixels. -->
+          <svg viewBox="140 40 870 1570" role="img" aria-labelledby="machine-title machine-desc">
+            <title id="machine-title">The Mist Station machine</title>
+            <desc id="machine-desc">A black and gold self-service stand with a screen, a lit shelf of five perfumes, five silver buttons and five pink spray nozzles.</desc>
+            <defs>
+              <linearGradient id="m-face" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#15130f"/><stop offset=".5" stop-color="#090807"/><stop offset="1" stop-color="#171410"/>
+              </linearGradient>
+              <linearGradient id="m-rim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbe9d2"/><stop offset=".3" stop-color="#8f7657"/><stop offset=".7" stop-color="#5d4c38"/><stop offset="1" stop-color="#e9c8a2"/>
+              </linearGradient>
+              <linearGradient id="m-metal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8d8b88"/><stop offset=".45" stop-color="#4b4a48"/><stop offset="1" stop-color="#1b1a19"/>
+              </linearGradient>
+              <linearGradient id="m-lip" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#141312"/><stop offset="1" stop-color="#5b5957"/>
+              </linearGradient>
+              <linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7d551c"/><stop offset=".35" stop-color="#ffe3a0"/><stop offset=".6" stop-color="#c9943f"/><stop offset="1" stop-color="#6d4814"/>
+              </linearGradient>
+              <linearGradient id="m-black" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0c0b0a"/><stop offset=".4" stop-color="#4a4541"/><stop offset="1" stop-color="#0c0b0a"/>
+              </linearGradient>
+              <linearGradient id="m-shelf" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a4703f"/><stop offset=".15" stop-color="#fff3d9"/><stop offset=".32" stop-color="#eebd86"/><stop offset="1" stop-color="#b87f4c"/>
+              </linearGradient>
+              <linearGradient id="m-screen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8a5f3a"/><stop offset=".3" stop-color="#f3d3ac"/><stop offset=".55" stop-color="#b98555"/><stop offset="1" stop-color="#6c4527"/>
+              </linearGradient>
+              <linearGradient id="m-beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff6e6" stop-opacity=".75"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="m-silver" cx=".4" cy=".35" r=".75">
+                <stop offset="0" stop-color="#fafafa"/><stop offset=".6" stop-color="#a9a9a9"/><stop offset="1" stop-color="#565656"/>
+              </radialGradient>
+              <radialGradient id="m-pink" cx=".4" cy=".35" r=".8">
+                <stop offset="0" stop-color="#ffe9e6"/><stop offset=".55" stop-color="#cf938c"/><stop offset="1" stop-color="#7f4a45"/>
+              </radialGradient>
+              <radialGradient id="m-puff">
+                <stop offset="0" stop-color="#fff4e2" stop-opacity=".85"/><stop offset=".45" stop-color="#f3dcbc" stop-opacity=".32"/><stop offset="1" stop-color="#f3dcbc" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="m-halo">
+                <stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="m-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98f3c"/><stop offset="1" stop-color="#8c4710"/></linearGradient>
+              <linearGradient id="m-cognac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf6f35"/><stop offset="1" stop-color="#7c2f10"/></linearGradient>
+              <linearGradient id="m-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cd6b"/><stop offset="1" stop-color="#b87a1c"/></linearGradient>
+              <linearGradient id="m-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6bfa9"/><stop offset="1" stop-color="#c4745f"/></linearGradient>
+              <linearGradient id="m-straw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d58d"/><stop offset="1" stop-color="#c08a35"/></linearGradient>
+              <pattern id="m-band" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+                <path d="M1 0V5" stroke="#b98a45" stroke-width="2.2"/>
+              </pattern>
+
+              <!-- Perfumes: each stands on 0,0 so the shelf and the screen can share them. -->
+              <g id="scent-1">
+                <rect x="-27" y="-66" width="54" height="66" rx="6" fill="#fff" fill-opacity=".5"/>
+                <rect x="-23" y="-60" width="46" height="54" rx="3" fill="url(#m-amber)"/>
+                <path d="M-18-56V-12" stroke="#ffe2b4" stroke-width="3" stroke-opacity=".6"/>
+                <rect x="-9" y="-78" width="18" height="13" fill="url(#m-gold)"/>
+                <rect x="-20" y="-94" width="40" height="16" rx="3" fill="url(#m-gold)"/>
+              </g>
+              <g id="scent-2">
+                <rect x="-31" y="-50" width="62" height="50" rx="9" fill="#fff" fill-opacity=".5"/>
+                <rect x="-27" y="-42" width="54" height="36" rx="5" fill="url(#m-cognac)"/>
+                <path d="M-21-38V-12" stroke="#ffd0a8" stroke-width="3" stroke-opacity=".6"/>
+                <rect x="-16" y="-55" width="32" height="6" fill="url(#m-gold)"/>
+                <rect x="-20" y="-78" width="40" height="24" rx="3" fill="url(#m-black)"/>
+              </g>
+              <g id="scent-3">
+                <circle cy="-36" r="36" fill="#fff" fill-opacity=".5"/>
+                <circle cy="-35" r="31" fill="url(#m-honey)"/>
+                <path d="M-23-46A27 27 0 0 1-9-59" stroke="#fff6da" stroke-width="4" stroke-opacity=".75" fill="none" stroke-linecap="round"/>
+                <rect x="-14" y="-4" width="28" height="4" fill="#fff" fill-opacity=".6"/>
+                <rect x="-9" y="-79" width="18" height="10" fill="url(#m-gold)"/>
+                <circle cy="-88" r="11" fill="url(#m-gold)"/><circle cy="-88" r="4.5" fill="#17120c"/>
+              </g>
+              <g id="scent-4">
+                <path d="M-16-66H16L31-48 24 0H-24L-31-48Z" fill="#fff" fill-opacity=".5"/>
+                <path d="M-14-60H14L26-46 20-6H-20L-26-46Z" fill="url(#m-rose)"/>
+                <path d="M-9-60-14-6M9-60 14-6" stroke="#ffeae2" stroke-width="2" stroke-opacity=".65"/>
+                <rect x="-9" y="-80" width="18" height="14" fill="url(#m-gold)"/>
+                <path d="M-21-96-11-108H11L21-96 11-82H-11Z" fill="#fff" fill-opacity=".72" stroke="#e9b9a6" stroke-width="1.5"/>
+                <path d="M-11-108 0-82 11-108" stroke="#e9b9a6" stroke-width="1.5" fill="none"/>
+              </g>
+              <g id="scent-5">
+                <rect x="-27" y="-82" width="54" height="82" rx="4" fill="#fff" fill-opacity=".5"/>
+                <rect x="-22" y="-75" width="44" height="69" rx="2" fill="url(#m-straw)"/>
+                <path d="M-16-70V-12" stroke="#fff4d2" stroke-width="3" stroke-opacity=".7"/>
+                <rect x="-9" y="-88" width="18" height="7" fill="url(#m-gold)"/>
+                <rect x="-13" y="-122" width="26" height="35" rx="2" fill="url(#m-gold)"/>
+              </g>
+
+              <path id="m-leg" d="M418 530H520V840C500 900 482 950 470 1000 425 1150 397 1330 385 1500V1540H318C320 1310 348 1130 396 962 428 870 445 830 445 740V640Q445 580 418 556Z"/>
+              <clipPath id="m-clip-left"><use href="#m-leg"/></clipPath>
+              <clipPath id="m-clip-right"><use href="#m-leg" transform="matrix(-1 0 0 1 1170 0)"/></clipPath>
+              <clipPath id="m-clip-column"><path d="M553 530H617V1520H553Z"/></clipPath>
+              <clipPath id="m-clip-head"><rect x="161" y="66" width="830" height="454" rx="38"/></clipPath>
+              <clipPath id="m-clip-base"><path d="M305 1518H858L868 1542V1566H296V1542Z"/></clipPath>
+              <clipPath id="m-clip-screen"><rect x="254" y="131" width="187" height="310" rx="4"/></clipPath>
+            </defs>
+
+            <ellipse class="machine-shadow" cx="582" cy="1588" rx="330" ry="16"/>
+
+            <!-- Stand -->
+            <g>
+              <path d="M385 1488H517V1518H385ZM650 1488H785V1518H650Z" fill="#3b3a39"/>
+              <path d="M517 840 553 800V1520H517Z" fill="url(#m-metal)"/>
+              <path d="M653 840 617 800V1520H653Z" fill="#373635"/>
+              <path d="M553 530H617V1520H553Z" fill="url(#m-face)"/>
+              <use href="#m-leg" fill="url(#m-face)"/>
+              <use href="#m-leg" fill="url(#m-face)" transform="matrix(-1 0 0 1 1170 0)"/>
+              <path d="M340 545Q430 550 430 640V770C430 850 400 915 370 1000 325 1135 300 1330 298 1545H319C321 1310 349 1130 397 962 429 870 446 830 446 740V640Q446 560 410 540Z" fill="url(#m-metal)"/>
+              <path d="M830 545Q740 550 740 640V770C740 850 770 915 800 1000 845 1135 870 1330 872 1545H851C849 1310 821 1130 773 962 741 870 724 830 724 740V640Q724 560 760 540Z" fill="#4e4c4a"/>
+              <path d="M655 560C705 600 690 760 706 850 740 1000 800 1180 812 1500" stroke="#8b8987" stroke-opacity=".28" stroke-width="26" fill="none" clip-path="url(#m-clip-right)"/>
+              <path d="M305 1518H858L870 1545V1580Q870 1592 852 1592H311Q292 1592 292 1580V1545Z" fill="#12110f" stroke="#55524e" stroke-width="3"/>
+            </g>
+
+            <g class="machine-line">
+              <g clip-path="url(#m-clip-left)">
+                <circle cx="494" cy="592" r="19"/><path d="M484 614H506V635H484Z"/><circle cx="494" cy="690" r="54"/>
+                <path d="M443 974H482V1006H443ZM452 1006H473V1028H452ZM437 1028H500V1124H437Q423 1124 423 1110V1042Q423 1028 437 1028Z"/>
+                <path d="M349 1272H384V1298H349ZM356 1298H377V1315H356ZM346 1315H391V1462H346Q340 1462 340 1456V1321Q340 1315 346 1315Z"/>
+                <path class="machine-fine" d="M440 690 540 850M440 712 540 872M440 734 540 894M440 756 540 916M440 778 540 938M360 1230 440 1360M352 1244 432 1374M344 1258 424 1388M336 1272 416 1402"/>
+              </g>
+              <g clip-path="url(#m-clip-column)">
+                <circle cx="584" cy="577" r="15"/><path d="M575 594H594V612H575Z"/><circle cx="585" cy="658" r="44"/>
+                <path d="M565 1310H606V1339H565ZM574 1339H597V1357H574ZM562 1357H608Q613 1357 613 1362V1512Q613 1517 608 1517H562Q557 1517 557 1512V1362Q557 1357 562 1357Z"/>
+                <path class="machine-fine" d="M553 820 617 920M553 840 617 940M560 1360Q566 1450 590 1517M572 1360Q578 1450 602 1517M584 1360Q590 1440 612 1500M596 1360Q600 1420 612 1460"/>
+              </g>
+              <g clip-path="url(#m-clip-right)">
+                <path d="M683 719H724V748H683ZM692 748H714V767H692ZM681 767H725Q731 767 731 773V921Q731 927 725 927H681Q675 927 675 921V773Q675 767 681 767Z"/>
+                <circle cx="795" cy="1125" r="19"/><path d="M785 1146H806V1168H785Z"/><circle cx="795" cy="1224" r="54"/>
+                <path d="M813 1398H847V1422H813ZM820 1422H839V1441H820ZM804 1441H860V1518H804Q797 1518 797 1511V1448Q797 1441 804 1441Z"/>
+              </g>
+              <path d="M700 1064 770 964 766 994 716 1072Z" fill="url(#m-band)" stroke="none" clip-path="url(#m-clip-right)"/>
+              <g clip-path="url(#m-clip-base)">
+                <path d="M420 1518H464L432 1568H386Z" fill="url(#m-band)" stroke="none"/>
+                <path class="machine-fine" d="M570 1518 602 1568M588 1518 620 1568M606 1518 638 1568M624 1518 656 1568M642 1518 674 1568M660 1518 692 1568M678 1518 710 1568"/>
+              </g>
+            </g>
+            <text class="machine-name" transform="translate(604 1276) rotate(-90)" font-size="50" textLength="376">MIST STATION</text>
+
+            <!-- Head -->
+            <path d="M164 490Q170 550 232 550H930Q986 548 992 490Z" fill="url(#m-lip)"/>
+            <rect x="157" y="62" width="838" height="462" rx="42" fill="url(#m-face)" stroke="url(#m-rim)" stroke-width="5"/>
+            <g class="machine-line" clip-path="url(#m-clip-head)">
+              <path d="M562 60H604L462 262V206Z" fill="url(#m-band)" stroke="none"/>
+              <path d="M996 262V322L852 524H812Z" fill="url(#m-band)" stroke="none"/>
+              <path d="M362 440H392L346 524H310Z" fill="url(#m-band)" stroke="none"/>
+              <path class="machine-fine" d="M316 60 350 114M332 60 366 114M348 60 382 114M364 60 398 114M380 60 414 114M396 60 430 114M412 60 446 114M582 274 748 524M598 274 764 524M614 274 780 524M630 274 796 524M646 274 812 524M662 274 828 524M678 274 844 524"/>
+              <path d="M180 389H215V416H180ZM188 416H207V433H188ZM173 433H222Q232 433 232 443V505Q232 515 222 515H173Q163 515 163 505V443Q163 433 173 433Z"/>
+              <circle cx="259" cy="485" r="29"/>
+              <path d="M470 364H503V387H470ZM478 387H496V401H478ZM465 401H508V521H465Z"/>
+              <path d="M951 361H1000V390H951ZM962 390H985V413H962ZM943 414H1000V511H943Q931 511 931 499V426Q931 414 943 414Z"/>
+              <circle cx="905" cy="422" r="11"/><path d="M898 434H912V447H898Z"/><circle cx="905" cy="480" r="31" stroke-opacity=".5"/>
+              <path d="M992 200Q975 258 930 300" stroke="#e8d3b0" stroke-opacity=".4" stroke-width="1.5"/>
+              <path class="machine-spark" d="M913 73H943M928 60V88M865 288H895M880 277V299M503 198H516M546 324H552"/>
+            </g>
+            <g class="machine-dots">
+              <circle cx="267" cy="79" r="2.5"/><circle cx="184" cy="110" r="2.5"/><circle cx="228" cy="302" r="2.5"/><circle cx="313" cy="492" r="3"/><circle cx="338" cy="505" r="3"/>
+              <circle cx="486" cy="465" r="3"/><circle cx="486" cy="491" r="3"/><circle cx="530" cy="353" r="2.5"/><circle cx="624" cy="99" r="2.5"/><circle cx="668" cy="355" r="3"/>
+              <circle cx="690" cy="293" r="2.5"/><circle cx="670" cy="510" r="3"/><circle cx="820" cy="509" r="3"/><circle cx="924" cy="310" r="3"/><circle cx="968" cy="327" r="3"/>
+              <circle cx="478" cy="669" r="3"/><circle cx="480" cy="733" r="3"/><circle cx="495" cy="809" r="3"/><circle cx="606" cy="570" r="3"/><circle cx="578" cy="743" r="2.5"/>
+              <circle cx="696" cy="557" r="3"/><circle cx="431" cy="908" r="3"/><circle cx="436" cy="1106" r="3"/><circle cx="702" cy="984" r="2.5"/><circle cx="797" cy="1365" r="2.5"/>
+            </g>
+            <text class="machine-name" transform="translate(214 356) rotate(-90)" font-size="29" textLength="238">MIST STATION</text>
+
+            <!-- Screen -->
+            <rect x="239" y="113" width="217" height="370" rx="18" fill="#0a0908" stroke="url(#m-rim)" stroke-width="4"/>
+            <rect x="248" y="124" width="199" height="326" rx="8" fill="#050505" stroke="#2c2925" stroke-width="2"/>
+            <g clip-path="url(#m-clip-screen)">
+              <rect x="254" y="131" width="187" height="310" fill="url(#m-screen)"/>
+              <path d="M262 131H300L372 400H318ZM330 131H352L420 400H384ZM420 131H441V260Z" fill="url(#m-beam)"/>
+              <rect x="254" y="384" width="187" height="57" fill="#8a5a33" fill-opacity=".75"/>
+              <ellipse cx="348" cy="398" rx="78" ry="9" fill="#ffe8c4" fill-opacity=".45"/>
+              <g class="screen-perfume" transform="translate(348 397) scale(1.95)"><use href="#scent-1"/></g>
+            </g>
+            <g class="screen-dots">
+              <circle data-scent="1" cx="328" cy="424" r="3.5"/><circle data-scent="2" cx="338" cy="424" r="3.5"/><circle data-scent="3" cx="348" cy="424" r="3.5"/><circle data-scent="4" cx="358" cy="424" r="3.5"/><circle data-scent="5" cx="368" cy="424" r="3.5"/>
+            </g>
+
+            <!-- Shelf -->
+            <rect x="519" y="105" width="425" height="166" rx="22" fill="#0a0908" stroke="url(#m-rim)" stroke-width="5"/>
+            <rect x="528" y="113" width="407" height="150" rx="14" fill="url(#m-shelf)"/>
+            <path d="M528 127 552 138V263H542Q528 263 528 249ZM935 127 911 138V263H921Q935 263 935 249Z" fill="#6b4323" fill-opacity=".5"/>
+            <g class="shelf">
+              <g class="shelf-perfume" data-scent="1" transform="translate(581 261)"><ellipse class="halo" cy="-48" rx="46" ry="62"/><use href="#scent-1"/></g>
+              <g class="shelf-perfume" data-scent="2" transform="translate(647 261)"><ellipse class="halo" cy="-42" rx="46" ry="58"/><use href="#scent-2"/></g>
+              <g class="shelf-perfume" data-scent="3" transform="translate(725 261)"><ellipse class="halo" cy="-48" rx="50" ry="62"/><use href="#scent-3"/></g>
+              <g class="shelf-perfume" data-scent="4" transform="translate(805 261)"><ellipse class="halo" cy="-52" rx="46" ry="66"/><use href="#scent-4"/></g>
+              <g class="shelf-perfume" data-scent="5" transform="translate(879 261)"><ellipse class="halo" cy="-58" rx="44" ry="70"/><use href="#scent-5"/></g>
+            </g>
+
+            <!-- Silver buttons (pressed) above pink nozzles (spray) -->
+            <g class="buttons">
+              <g data-scent="1" transform="translate(573 325)"><circle class="well" r="23"/><circle class="cap" r="17"/><circle class="ring" r="9"/></g>
+              <g data-scent="2" transform="translate(642 325)"><circle class="well" r="23"/><circle class="cap" r="17"/><circle class="ring" r="9"/></g>
+              <g data-scent="3" transform="translate(712 325)"><circle class="well" r="23"/><circle class="cap" r="17"/><circle class="ring" r="9"/></g>
+              <g data-scent="4" transform="translate(781 325)"><circle class="well" r="23"/><circle class="cap" r="17"/><circle class="ring" r="9"/></g>
+              <g data-scent="5" transform="translate(849 325)"><circle class="well" r="23"/><circle class="cap" r="17"/><circle class="ring" r="9"/></g>
+            </g>
+            <g class="nozzles">
+              <g data-scent="1" transform="translate(573 398)"><circle class="well" r="23"/><circle class="cap" r="17"/><path d="M-8 8 8-8"/></g>
+              <g data-scent="2" transform="translate(642 398)"><circle class="well" r="23"/><circle class="cap" r="17"/><path d="M-8 8 8-8"/></g>
+              <g data-scent="3" transform="translate(712 398)"><circle class="well" r="23"/><circle class="cap" r="17"/><path d="M-8 8 8-8"/></g>
+              <g data-scent="4" transform="translate(781 398)"><circle class="well" r="23"/><circle class="cap" r="17"/><path d="M-8 8 8-8"/></g>
+              <g data-scent="5" transform="translate(849 398)"><circle class="well" r="23"/><circle class="cap" r="17"/><path d="M-8 8 8-8"/></g>
+            </g>
+            <g class="machine-hint" text-anchor="middle">
+              <text x="711" y="456" textLength="300">CHOOSE YOUR PERFUME, POSITION YOURSELF</text>
+              <text x="711" y="477" textLength="116">PRESS TO SPRAY</text>
+            </g>
+            <g class="mist"></g>
+          </svg>
+
+          <div class="machine-presses" hidden>
+            <button type="button" data-scent="1" aria-label="Spray scent 1"></button>
+            <button type="button" data-scent="2" aria-label="Spray scent 2"></button>
+            <button type="button" data-scent="3" aria-label="Spray scent 3"></button>
+            <button type="button" data-scent="4" aria-label="Spray scent 4"></button>
+            <button type="button" data-scent="5" aria-label="Spray scent 5"></button>
+          </div>
+        </div>
+
+        <figcaption class="machine-controls" hidden>
+          <fieldset class="scents">
+            <legend>Choose a scent</legend>
+            <label><input type="radio" name="scent" value="1" checked><span><span class="sr-only">Scent </span>1</span></label>
+            <label><input type="radio" name="scent" value="2"><span><span class="sr-only">Scent </span>2</span></label>
+            <label><input type="radio" name="scent" value="3"><span><span class="sr-only">Scent </span>3</span></label>
+            <label><input type="radio" name="scent" value="4"><span><span class="sr-only">Scent </span>4</span></label>
+            <label><input type="radio" name="scent" value="5"><span><span class="sr-only">Scent </span>5</span></label>
+          </fieldset>
+          <button class="btn" type="button" id="spray-btn">Press to spray</button>
+          <p class="sr-only" id="machine-status" role="status"></p>
+        </figcaption>
+      </figure>
     </section>
 
     <div class="wrap statline" aria-label="Key highlights">
       <div class="stat">
-        <strong>₹30</strong>
+        <strong>₹15–₹40</strong>
         <span>Proposed price per spray</span>
       </div>
       <div class="stat">
@@ -93,13 +325,18 @@
 
     <section id="spaces">
       <div class="wrap howgrid">
-        <div class="machinephoto">
+        <figure class="machinephoto">
           <img
-            src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=85"
-            alt="Fragrance bottles in a refined display"
+            src="/images/machine-1273.webp"
+            srcset="/images/machine-640.webp 640w, /images/machine-1273.webp 1273w"
+            sizes="(max-width: 760px) 100vw, 470px"
+            width="1273"
+            height="1600"
+            alt="The Mist Station machine standing in a shopping mall: a black and gold stand with a screen and five perfumes"
             loading="lazy"
           >
-        </div>
+          <figcaption>A little luxury, wherever life takes you.</figcaption>
+        </figure>
         <div>
           <div class="eyebrow">Designed for modern destinations</div>
           <div class="sectionhead">
@@ -221,9 +458,16 @@
   </main>
 
   <footer class="wrap footer">
-    <strong>MIST STATION</strong>
-    <span>Luxury fragrance. One spray away.</span>
-    <span>© <span id="year"></span> Mist Station. All rights reserved.</span>
+    <img class="footer-logo" src="/images/logo.webp" width="420" height="356" alt="Mist Station: Discover, Spray, Feel" loading="lazy">
+    <div class="footer-contact">
+      <div class="eyebrow">Contact us</div>
+      <a href="tel:+917987699840" data-track="footer_phone">+91 79876 99840</a>
+      <span>Bhopal, India</span>
+    </div>
+    <div class="footer-legal">
+      <span>Luxury fragrance. One spray away.</span>
+      <span>© <span id="year"></span> Mist Station. All rights reserved.</span>
+    </div>
   </footer>
 
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>

@@ -39,6 +39,35 @@ describe("static site", () => {
     expect(options).toEqual([...types.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
   });
 
+  it("uses only images that exist, are described and are sized", () => {
+    for (const page of [html, read("public/404.html")]) {
+      for (const [tag] of page.matchAll(/<img\b[^>]*>/g)) {
+        expect(tag).toMatch(/\salt="[^"]*"/);
+        expect(tag).toMatch(/\swidth="\d+"/);
+        expect(tag).toMatch(/\sheight="\d+"/);
+        const sources = [tag.match(/\ssrc="([^"]+)"/)[1]];
+        const set = tag.match(/\ssrcset="([^"]+)"/)?.[1].split(",") ?? [];
+        sources.push(...set.map((entry) => entry.trim().split(/\s+/)[0]));
+        // Local paths only: the security policy allows no other image hosts
+        for (const src of sources) expect(src.startsWith("/") && existsSync(`public${src}`), src).toBe(true);
+      }
+    }
+  });
+
+  it("has no inline styles, which the security policy would block", () => {
+    expect(html).not.toMatch(/\sstyle=|<style/);
+  });
+
+  it("states the current price", () => {
+    expect(html).toContain("<strong>₹15–₹40</strong>");
+    expect(html).not.toContain("₹30");
+  });
+
+  it("dials the same phone number that it shows", () => {
+    const [, dialled, shown] = html.match(/href="tel:\+(\d+)"[^>]*>([^<]+)</);
+    expect(shown.replace(/\D/g, "")).toBe(dialled);
+  });
+
   it("publishes no secrets", () => {
     for (const file of readdirSync("public", { recursive: true })) {
       if (!/\.(js|html|css|svg)$|_headers$/.test(file)) continue;
