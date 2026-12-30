@@ -58,6 +58,14 @@ describe("static site", () => {
     expect(html).not.toMatch(/\sstyle=|<style/);
   });
 
+  it("accepts the enquiry form on every custom domain", () => {
+    const config = read("wrangler.jsonc");
+    const domains = [...config.matchAll(/"pattern": "([^"]+)", "custom_domain": true/g)].map((m) => m[1]);
+    const trusted = config.match(/"TURNSTILE_HOSTNAMES": "([^"]+)"/)[1].split(",");
+    expect(domains).toContain("miststation.in");
+    for (const domain of domains) expect(trusted).toContain(domain);
+  });
+
   it("states the current price", () => {
     expect(html).toContain("<strong>₹15–₹40</strong>");
     expect(html).not.toContain("₹30");

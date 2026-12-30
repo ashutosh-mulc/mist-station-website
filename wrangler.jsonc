@@ -3,6 +3,9 @@
   "name": "mist-station-website",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-28",
+  // www.miststation.in redirects here through a rule on the Cloudflare zone
+  "routes": [{ "pattern": "miststation.in", "custom_domain": true }],
+  "workers_dev": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -20,7 +23,8 @@
   "vars": {
     // Public site key of the Turnstile widget. The secret is set with `wrangler secret put`.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAHHShZEbSmXHdJQc",
-    "TURNSTILE_HOSTNAMES": "mist-station-website.mist-station.workers.dev"
+    // Every address that serves the form. The Turnstile widget must list them too.
+    "TURNSTILE_HOSTNAMES": "miststation.in,mist-station-website.mist-station.workers.dev"
   },
   // Per visitor IP, counted separately in each Cloudflare location (approximate)
   "ratelimits": [
