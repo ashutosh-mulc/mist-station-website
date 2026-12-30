@@ -20,6 +20,11 @@ const hasCsp = (res) => res.headers.has("content-security-policy");
 await check("home page with security headers", "/", 200, undefined, hasCsp);
 await check("stylesheet", "/styles.css", 200);
 await check("browser script", "/js/main.js", 200);
+await check("sitemap", "/sitemap.xml", 200, undefined, async (res) => (await res.text()).includes("<loc>"));
+await check("robots.txt names the sitemap", "/robots.txt", 200, undefined, async (res) =>
+  /^Sitemap: /m.test(await res.text()),
+);
+await check("link preview picture", "/images/share.jpg", 200);
 await check("unknown page", "/no-such-page", 404);
 await check("health", "/api/health", 200, undefined, async (res) => (await res.json()).ok === true);
 await check("public config has a site key", "/api/config", 200, undefined, async (res) =>

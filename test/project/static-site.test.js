@@ -25,7 +25,8 @@ describe("static site", () => {
       if (src.startsWith("/")) expect(existsSync(`public${src}`), src).toBe(true);
       else expect(csp["script-src"]).toContain(new URL(src).origin);
     }
-    expect(html).not.toMatch(/<script(?![^>]*src=)|\son\w+=/); // no inline script
+    // No inline script. Structured data is a data block, which the browser never runs
+    expect(html).not.toMatch(/<script(?![^>]*(?:src=|type="application\/ld\+json"))|\son\w+=/);
   });
 
   it("allows the Turnstile frame and never unsafe script", () => {
@@ -74,6 +75,59 @@ describe("static site", () => {
   it("dials the same phone number that it shows", () => {
     const [, dialled, shown] = html.match(/href="tel:\+(\d+)"[^>]*>([^<]+)</);
     expect(shown.replace(/\D/g, "")).toBe(dialled);
+  });
+
+  const meta = (name) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))[1];
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  const structured = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+  it("says what the product is where search engines look first", () => {
+    const title = html.match(/<title>([^<]*)<\/title>/)[1].replace("&amp;", "&");
+    expect(title).toContain("Perfume Vending Machine");
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(meta("description")).toContain("perfume vending machine");
+    expect(meta("description").length).toBeLessThanOrEqual(160);
+    expect(html.match(/<h1>([\s\S]*?)<\/h1>/)[1]).toMatch(/perfume vending machine/i);
+  });
+
+  it("names one address for the site everywhere", () => {
+    const domain = read("wrangler.jsonc").match(/"pattern": "([^"]+)", "custom_domain": true/)[1];
+    expect(canonical).toBe(`https://${domain}/`);
+    expect(meta("og:url")).toBe(canonical);
+    expect(structured["@graph"].map((entry) => entry.url)).toEqual([canonical, canonical]);
+    expect(read("public/sitemap.xml")).toContain(`<loc>${canonical}</loc>`);
+    expect(read("public/robots.txt")).toContain(`Sitemap: ${canonical}sitemap.xml`);
+  });
+
+  it("keeps only the workers.dev copy out of search results", () => {
+    const blocks = read("public/_headers").split(/\n\n+/);
+    const hidden = blocks.filter((block) => block.includes("noindex"));
+    expect(hidden).toHaveLength(1);
+    expect(hidden[0]).toContain("https://:worker.:subdomain.workers.dev/*");
+    expect(html).not.toContain("noindex");
+  });
+
+  it("has a link preview picture small enough for WhatsApp", () => {
+    for (const address of [meta("og:image"), structured["@graph"][0].logo]) {
+      expect(address.startsWith(canonical), address).toBe(true);
+      expect(existsSync(`public/${address.slice(canonical.length)}`), address).toBe(true);
+    }
+    expect(readFileSync("public/images/share.jpg").length).toBeLessThan(600_000);
+  });
+
+  it("gives search engines the same details that visitors see", () => {
+    const [organisation] = structured["@graph"];
+    for (const [, dialled] of html.matchAll(/href="tel:(\+\d+)"/g)) expect(dialled).toBe(organisation.telephone);
+    for (const address of organisation.sameAs) expect(html).toContain(`href="${address}"`);
+    expect(organisation.description).toBe(meta("description"));
+    const price = html.match(/<strong>(₹[^<]+)<\/strong>/)[1];
+    expect(html).toContain(`The proposed price is ${price} per spray.`);
+  });
+
+  it("names the Instagram symbol for people who cannot see it", () => {
+    const [, attributes, inside] = html.match(/<a class="social"([^>]*)>([\s\S]*?)<\/a>/);
+    expect(attributes).toMatch(/aria-label="[^"]*Instagram"/);
+    expect(inside).toContain('aria-hidden="true"');
   });
 
   it("publishes no secrets", () => {

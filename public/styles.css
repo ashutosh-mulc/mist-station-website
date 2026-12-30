@@ -152,7 +152,15 @@ img {
   line-height: 1.02;
   font-weight: 500;
   letter-spacing: -0.04em;
-  margin: 24px 0;
+  margin: 0 0 24px;
+}
+
+/* The product name is part of the heading, styled as the small line above it */
+.hero h1 .eyebrow {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  line-height: normal;
+  margin-bottom: 24px;
 }
 
 .hero h1 em {
@@ -386,6 +394,64 @@ section {
   margin-right: 9px;
 }
 
+/* Questions */
+.faq .eyebrow {
+  color: var(--gold-dark);
+}
+
+.faq .sectionhead {
+  margin-bottom: 32px;
+}
+
+.questions {
+  max-width: 760px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: "+";
+  color: var(--gold-dark);
+  font-size: 22px;
+}
+
+.questions details[open] summary::after {
+  content: "−";
+}
+
+.questions h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.questions p {
+  margin: 0 0 20px;
+  color: #69645a;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.questions a {
+  text-decoration: underline;
+}
+
 /* Contact */
 .contactgrid {
   display: grid;
@@ -534,6 +600,17 @@ textarea {
 
 .footer-contact a:hover {
   color: var(--gold);
+}
+
+/* Symbol only. The padding keeps it easy to tap, and the margin keeps it lined up */
+.footer-contact a.social {
+  align-self: flex-start;
+  margin: 0 0 -8px -8px;
+  padding: 8px;
+}
+
+.social svg {
+  display: block;
 }
 
 .footer-legal {
